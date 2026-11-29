@@ -1,0 +1,24 @@
+apiVersion: ee-arch/v1
+kind: ServiceInterface
+metadata:
+  id: body.door-status
+  owner: body
+spec:
+  version: 1.0.0
+  events:
+    - name: DoorStatus
+      typeRef: shared.boolean
+  satisfies:
+    - vehicle.door-status-requirement
+---
+apiVersion: ee-arch/v1
+kind: Component
+metadata:
+  id: body.door-feature
+  owner: body
+spec:
+  provides:
+    - body.door-status
+  requires:
+    - serviceRef: adas.motion-status
+      version: 1.0.0
